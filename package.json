@@ -18,5 +18,8 @@
     "fflate": "^0.8.4",
     "google-auth-library": "^11.4.1",
     "linkedom": "^0.18.15"
+  },
+  "overrides": {
+    "domutils": "4.1.2"
   }
 }

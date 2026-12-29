@@ -59,3 +59,9 @@ test('files that aren’t books say so', () => {
   assert.throws(() => importEpub(zipSync({ 'a.txt': strToU8('x') }), dom), /does not look like an EPUB/);
   assert.throws(() => importText('   '), /no readable text/);
 });
+
+test('absurdly nested files fail quickly instead of hanging', () => {
+  const t = Date.now();
+  assert.throws(() => open('<div>'.repeat(50_000) + 'x' + '</div>'.repeat(50_000)));
+  assert.ok(Date.now() - t < 5000);
+});
